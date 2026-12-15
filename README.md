@@ -1,7 +1,6 @@
 # Technologies Data Modernes – ShopNova
+Yousra El Amrani
 
-**Groupe :** [Prénom Nom], [Prénom Nom], [Prénom Nom]
-**Sujet du projet :** [sujet choisi]
 
 ## Contenu
 - `tp1/` : MinIO, ingestion Bronze, DuckDB
