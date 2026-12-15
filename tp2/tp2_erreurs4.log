@@ -1,0 +1,42 @@
+26/12/15 20:21:29 INFO SparkContext: Running Spark version 3.5.5
+26/12/15 20:21:29 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/15 20:21:29 INFO SparkContext: Java version 17.0.14
+26/12/15 20:21:29 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/15 20:21:29 INFO ResourceUtils: ==============================================================
+26/12/15 20:21:29 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 20:21:29 INFO ResourceUtils: ==============================================================
+26/12/15 20:21:29 INFO SparkContext: Submitted application: tp2_suite4
+26/12/15 20:21:29 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 20:21:29 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 20:21:29 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 20:21:29 INFO SecurityManager: Changing view acls to: root
+26/12/15 20:21:29 INFO SecurityManager: Changing modify acls to: root
+26/12/15 20:21:29 INFO SecurityManager: Changing view acls groups to: 
+26/12/15 20:21:29 INFO SecurityManager: Changing modify acls groups to: 
+26/12/15 20:21:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/15 20:21:30 INFO Utils: Successfully started service 'sparkDriver' on port 43575.
+26/12/15 20:21:30 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 20:21:30 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 20:21:30 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 20:21:30 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 20:21:30 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 20:21:30 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9cd67b98-060f-40e7-8b81-49b599d86e08
+26/12/15 20:21:30 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/15 20:21:30 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 20:21:30 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 20:21:30 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/15 20:21:30 WARN Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+26/12/15 20:21:30 INFO Utils: Successfully started service 'SparkUI' on port 4042.
+26/12/15 20:21:30 INFO Executor: Starting executor ID driver on host 3de78cf1a3b1
+26/12/15 20:21:30 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/15 20:21:30 INFO Executor: Java version 17.0.14
+26/12/15 20:21:30 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 20:21:30 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2c110639 for default.
+26/12/15 20:21:30 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45761.
+26/12/15 20:21:30 INFO NettyBlockTransferService: Server created on 3de78cf1a3b1:45761
+26/12/15 20:21:30 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 20:21:30 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 3de78cf1a3b1, 45761, None)
+26/12/15 20:21:30 INFO BlockManagerMasterEndpoint: Registering block manager 3de78cf1a3b1:45761 with 434.4 MiB RAM, BlockManagerId(driver, 3de78cf1a3b1, 45761, None)
+26/12/15 20:21:30 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 3de78cf1a3b1, 45761, None)
+26/12/15 20:21:30 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 3de78cf1a3b1, 45761, None)
+26/12/15 20:21:30 INFO SingleEventLogFileWriter: Logging events to file:/home/iceberg/spark-events/local-1797366090542.inprogress

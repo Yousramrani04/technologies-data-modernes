@@ -1,0 +1,7 @@
+shopnova:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: shopnova.duckdb
+      threads: 4

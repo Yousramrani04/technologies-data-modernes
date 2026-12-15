@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: stg_orders
+    description: "Commandes Silver typées. Grain : une ligne par commande."
+  - name: stg_customers
+    description: "Clients Silver normalisés. Grain : une ligne par client."

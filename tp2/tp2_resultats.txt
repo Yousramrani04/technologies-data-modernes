@@ -1,0 +1,78 @@
+
+======================================================================
+0. ETAT DE DEPART
+======================================================================
+lignes: 200000 | fichiers: 91 | snapshots: 1
+
+======================================================================
+1. MERGE COPY-ON-WRITE
+======================================================================
+updates : 1500 lignes
+Duree COW: 10.0 s | fichiers avant: 91 apres: 92
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+|snapshot_id        |committed_at           |operation|added_rec|deleted_rec|added_files|deleted_files|added_delete_files|
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+|846931672592839534 |2026-12-15 11:33:17.435|append   |200000   |NULL       |91         |NULL         |NULL              |
+|2041012205592855129|2026-12-15 20:16:40.456|overwrite|4844     |4344       |3          |2            |NULL              |
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+
++-------+---+
+|content| nb|
++-------+---+
+|      0| 92|
++-------+---+
+
+lignes: 200500
++---------+-----+
+|   status|   nb|
++---------+-----+
+|     PAID|66272|
+|CANCELLED|66573|
+|  SHIPPED|67655|
++---------+-----+
+
+
+======================================================================
+2. MERGE MERGE-ON-READ (nouveau lot)
+======================================================================
+updates : 1500 lignes
+Duree MOR: 4.3 s | fichiers avant: 92 apres: 97
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+|snapshot_id        |committed_at           |operation|added_rec|deleted_rec|added_files|deleted_files|added_delete_files|
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+|846931672592839534 |2026-12-15 11:33:17.435|append   |200000   |NULL       |91         |NULL         |NULL              |
+|2041012205592855129|2026-12-15 20:16:40.456|overwrite|4844     |4344       |3          |2            |NULL              |
+|2891868002495489575|2026-12-15 20:16:52.161|overwrite|1500     |NULL       |3          |NULL         |2                 |
++-------------------+-----------------------+---------+---------+-----------+-----------+-------------+------------------+
+
++-------+---+
+|content| nb|
++-------+---+
+|      1|  2|
+|      0| 95|
++-------+---+
+
+(content: 0 = donnees, 1 = position deletes, 2 = equality deletes)
+lignes: 201000
+
+======================================================================
+3. TIME TRAVEL ET ROLLBACK
+======================================================================
+Snapshot initial: 846931672592839534
+VERSION AS OF snapshot initial (avant tout MERGE):
++---------+-----+
+|   status|   nb|
++---------+-----+
+|     PAID|66772|
+|CANCELLED|66573|
+|  SHIPPED|66655|
++---------+-----+
+
+TIMESTAMP AS OF 2026-12-15 11:33:17
+Traceback (most recent call last):
+  File "/home/iceberg/notebooks/tp2_suite.py", line 85, in <module>
+    spark.sql(f"SELECT count(*) nb FROM {T} TIMESTAMP AS OF '{ts}'").show()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/session.py", line 1631, in sql
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
+pyspark.errors.exceptions.captured.IllegalArgumentException: Cannot find a snapshot older than 2026-12-15T11:33:17+00:00

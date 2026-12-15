@@ -1,0 +1,33 @@
+[0m20:37:24  Running with dbt=1.12.8
+[0m20:37:24  Registered adapter: duckdb=1.11.1
+[0m20:37:25  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.shopnova.intermediate
+[0m20:37:25  Found 6 models, 13 data tests, 1 seed, 2 sources, 514 macros
+[0m20:37:25  
+[0m20:37:25  Concurrency: 4 threads (target='dev')
+[0m20:37:25  
+[0m20:37:25  1 of 9 START sql incremental model main.fct_orders ............................. [RUN]
+[0m20:37:26  1 of 9 OK created sql incremental model main.fct_orders ........................ [[32mOK[0m in 0.51s]
+[0m20:37:26  2 of 9 START test accepted_values_fct_orders_status__PAID__SHIPPED__CANCELLED .. [RUN]
+[0m20:37:26  3 of 9 START test assert_ca_journalier_positif ................................. [RUN]
+[0m20:37:26  4 of 9 START test not_null_fct_orders_amount ................................... [RUN]
+[0m20:37:26  5 of 9 START test not_null_fct_orders_customer_id .............................. [RUN]
+[0m20:37:26  5 of 9 PASS not_null_fct_orders_customer_id .................................... [[32mPASS[0m in 0.16s]
+[0m20:37:26  4 of 9 PASS not_null_fct_orders_amount ......................................... [[32mPASS[0m in 0.16s]
+[0m20:37:26  3 of 9 PASS assert_ca_journalier_positif ....................................... [[32mPASS[0m in 0.17s]
+[0m20:37:26  6 of 9 START test not_null_fct_orders_order_id ................................. [RUN]
+[0m20:37:26  2 of 9 PASS accepted_values_fct_orders_status__PAID__SHIPPED__CANCELLED ........ [[32mPASS[0m in 0.17s]
+[0m20:37:26  7 of 9 START test not_null_fct_orders_ordered_at ............................... [RUN]
+[0m20:37:26  8 of 9 START test relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [RUN]
+[0m20:37:26  9 of 9 START test unique_fct_orders_order_id ................................... [RUN]
+[0m20:37:26  6 of 9 PASS not_null_fct_orders_order_id ....................................... [[32mPASS[0m in 0.10s]
+[0m20:37:26  7 of 9 PASS not_null_fct_orders_ordered_at ..................................... [[32mPASS[0m in 0.10s]
+[0m20:37:26  8 of 9 PASS relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [[32mPASS[0m in 0.10s]
+[0m20:37:26  9 of 9 PASS unique_fct_orders_order_id ......................................... [[32mPASS[0m in 0.13s]
+[0m20:37:26  
+[0m20:37:26  Finished running 1 incremental model, 8 data tests in 0 hours 0 minutes and 0.99 seconds (0.99s).
+[0m20:37:26  
+[0m20:37:26  [32mCompleted successfully[0m
+[0m20:37:26  
+[0m20:37:26  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9

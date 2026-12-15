@@ -1,0 +1,11 @@
+
+## Annexe : mesures de l'expérience incrémentale (exécution propre)
+
+| Étape | Lignes dans fct_orders | Durée (s) |
+|---|---|---|
+| 1. dbt build --full-refresh (construction complète) | 201001 | 9.324 |
+| 2. dbt build (rien de nouveau, incrémental) | 201001 | 5.783 |
+| 3. Après ajout de 500 commandes, dbt build -s fct_orders | 201501 | 5.038 |
+| 4. dbt build --full-refresh -s fct_orders | 201501 | 7.762 |
+
+Lignes de la fenêtre de 3 jours relues par l'incrémental à l'étape 3 : 1501.

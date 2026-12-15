@@ -1,0 +1,91 @@
+
+======================================================================
+0. ETAT DE DEPART
+======================================================================
+lignes: 201000 | fichiers: 97 | snapshots: 3
+
+======================================================================
+3. TIME TRAVEL ET ROLLBACK
+======================================================================
+TIMESTAMP AS OF 2026-12-15 11:33:18 (juste apres le 1er snapshot, avant les MERGE)
++------+
+|    nb|
++------+
+|200000|
++------+
+
+Apres DELETE SHIPPED: lignes = 132345 (avant: 201000 )
++--------------------+-------------------+
+|previous_snapshot_id|current_snapshot_id|
++--------------------+-------------------+
+|3471274726655729543 |2891868002495489575|
++--------------------+-------------------+
+
+Apres ROLLBACK: lignes = 201000
+
+======================================================================
+4. EVOLUTION DU SCHEMA ET DU PARTITIONNEMENT
+======================================================================
++--------------+--------------+-------+
+|col_name      |data_type     |comment|
++--------------+--------------+-------+
+|order_id      |string        |NULL   |
+|customer_id   |bigint        |NULL   |
+|order_ts      |timestamp     |NULL   |
+|delivery_city |string        |NULL   |
+|amount        |decimal(12,2) |NULL   |
+|status        |string        |NULL   |
+|_ingested_at  |timestamp     |NULL   |
+|channel       |string        |NULL   |
+|              |              |       |
+|# Partitioning|              |       |
+|Part 0        |days(order_ts)|       |
++--------------+--------------+-------+
+
++------------------------------------+-------------------+------+-------+
+|order_id                            |delivery_city      |amount|channel|
++------------------------------------+-------------------+------+-------+
+|0005bf26-655f-4178-8da3-7e95aacb97fd|Fabre-la-forêt     |395.53|NULL   |
+|0036cda8-de9c-42c9-815f-af4e07494fc1|Simon-sur-baron    |237.88|NULL   |
+|0048a3f5-976e-40d8-860e-e884532b6f5d|Sainte Aurélieboeuf|52.53 |NULL   |
++------------------------------------+-------------------+------+-------+
+
++------------------+-------+------------+
+|partition         |spec_id|record_count|
++------------------+-------+------------+
+|{2026-10-24, NULL}|0      |2253        |
+|{2026-09-16, NULL}|0      |2164        |
+|{2026-09-29, NULL}|0      |2188        |
+|{2026-10-02, NULL}|0      |2264        |
+|{2026-10-21, NULL}|0      |2186        |
++------------------+-------+------------+
+only showing top 5 rows
+
++-------+---+
+|spec_id| nb|
++-------+---+
+|      1|  1|
+|      0| 97|
++-------+---+
+
+
+======================================================================
+5. MAINTENANCE
+======================================================================
++--------------------------+----------------------+---------------------+-----------------------+
+|rewritten_data_files_count|added_data_files_count|rewritten_bytes_count|failed_data_files_count|
++--------------------------+----------------------+---------------------+-----------------------+
+|95                        |5                     |6813099              |0                      |
++--------------------------+----------------------+---------------------+-----------------------+
+
+Traceback (most recent call last):
+  File "/home/iceberg/notebooks/tp2_suite2.py", line 51, in <module>
+    spark.sql(f"""CALL demo.system.expire_snapshots(table => 'silver.orders',
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/session.py", line 1631, in sql
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
+pyspark.errors.exceptions.captured.AnalysisException: 
+mismatched input '(' expecting STRING
+== SQL ==
+CALL demo.system.expire_snapshots(table => 'silver.orders',
+  older_than => current_timestamp(), retain_last => 5)

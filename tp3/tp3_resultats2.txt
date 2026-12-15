@@ -1,0 +1,57 @@
+500 commandes ajoutées
+
+## Annexe : mesures de l'expérience incrémentale (exécution propre)
+
+| Étape | Lignes dans fct_orders | Durée (s) |
+|---|---|---|
+| 1. dbt build --full-refresh (construction complète) | 201001 | 9.324 |
+| 2. dbt build (rien de nouveau, incrémental) | 201001 | 5.783 |
+| 3. Après ajout de 500 commandes, dbt build -s fct_orders | 201501 | 5.038 |
+| 4. dbt build --full-refresh -s fct_orders | 201501 | 7.762 |
+
+Lignes de la fenêtre de 3 jours relues par l'incrémental à l'étape 3 : 1501.
+##### BUILD 1 (fin du log)
+[0m20:36:48  
+[0m20:36:48  [32mCompleted successfully[0m
+[0m20:36:48  
+[0m20:36:48  Done. PASS=20 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=20
+##### MART
+[0m20:37:36  Concurrency: 4 threads (target='dev')
+[0m20:37:36  
+Previewing inline node:
+| order_date | segment  | nb_commandes | chiffre_affaires | panier_moyen |
+| ---------- | -------- | ------------ | ---------------- | ------------ |
+| 2026-12-15 | PREMIUM  |          199 |        93,855.48 |       471.64 |
+| 2026-12-15 | STANDARD |          782 |       360,490.35 |       460.99 |
+| 2026-12-15 | VIP      |           20 |         7,571.80 |       378.59 |
+| 2026-11-10 | STANDARD |         1689 |       503,353.21 |       449.56 |
+| 2026-11-10 | VIP      |           65 |        18,521.05 |       470.03 |
+| 2026-11-10 | PREMIUM  |          347 |       104,763.90 |       456.94 |
+| 2026-11-09 | PREMIUM  |          359 |       103,519.56 |       426.56 |
+| 2026-11-09 | STANDARD |         1816 |       557,178.92 |       457.30 |
+| 2026-11-09 | VIP      |           65 |        23,520.46 |       447.36 |
+| 2026-11-08 | STANDARD |         1751 |       536,375.60 |       460.51 |
+
+##### SNAPSHOT SCD2
+[0m20:37:42  Finished running 1 snapshot in 0 hours 0 minutes and 0.37 seconds (0.37s).
+[0m20:37:42  
+[0m20:37:42  [32mCompleted successfully[0m
+[0m20:37:42  
+[0m20:37:42  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+[0m20:37:46  Building catalog
+[0m20:37:46  Catalog written to /home/yousra/technologies-data-modernes/tp3/shopnova/target/catalog.json
+##### SODA
+[20:37:49] Scan summary:
+[20:37:49] 9/9 checks PASSED: 
+[20:37:49]     fct_orders in shopnova
+[20:37:49]       row_count > 0 [PASSED]
+[20:37:49]       Schema Check [PASSED]
+[20:37:49]       duplicate_count(order_id) = 0 [PASSED]
+[20:37:49]       missing_count(customer_id) = 0 [PASSED]
+[20:37:49]       invalid_count(status) = 0 [PASSED]
+[20:37:49]       avg(amount) between 50 and 700 [PASSED]
+[20:37:49]       freshness(ordered_at) < 2d [PASSED]
+[20:37:49]     mart_ca_journalier in shopnova
+[20:37:49]       row_count > 0 [PASSED]
+[20:37:49]       min(chiffre_affaires) >= 0 [PASSED]
+[20:37:49] All is good. No failures. No warnings. No errors.

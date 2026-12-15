@@ -1,0 +1,55 @@
+[0m20:37:00  Running with dbt=1.12.8
+[0m20:37:00  Registered adapter: duckdb=1.11.1
+[0m20:37:00  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.shopnova.intermediate
+[0m20:37:01  Found 6 models, 13 data tests, 1 seed, 2 sources, 514 macros
+[0m20:37:01  
+[0m20:37:01  Concurrency: 4 threads (target='dev')
+[0m20:37:01  
+[0m20:37:01  1 of 20 START sql table model main.dim_date .................................... [RUN]
+[0m20:37:01  2 of 20 START sql view model main.stg_customers ................................ [RUN]
+[0m20:37:01  3 of 20 START sql view model main.stg_orders ................................... [RUN]
+[0m20:37:01  4 of 20 START seed file main.order_status ...................................... [RUN]
+[0m20:37:01  4 of 20 OK loaded seed file main.order_status .................................. [[32mINSERT 3[0m in 0.28s]
+[0m20:37:01  3 of 20 OK created sql view model main.stg_orders .............................. [[32mOK[0m in 0.32s]
+[0m20:37:01  2 of 20 OK created sql view model main.stg_customers ........................... [[32mOK[0m in 0.32s]
+[0m20:37:01  5 of 20 START sql incremental model main.fct_orders ............................ [RUN]
+[0m20:37:01  6 of 20 START sql table model main.dim_customers ............................... [RUN]
+[0m20:37:01  1 of 20 OK created sql table model main.dim_date ............................... [[32mOK[0m in 0.34s]
+[0m20:37:01  7 of 20 START test not_null_dim_date_date_day .................................. [RUN]
+[0m20:37:01  8 of 20 START test unique_dim_date_date_day .................................... [RUN]
+[0m20:37:01  7 of 20 PASS not_null_dim_date_date_day ........................................ [[32mPASS[0m in 0.18s]
+[0m20:37:01  8 of 20 PASS unique_dim_date_date_day .......................................... [[32mPASS[0m in 0.18s]
+[0m20:37:01  5 of 20 OK created sql incremental model main.fct_orders ....................... [[32mOK[0m in 0.33s]
+[0m20:37:01  9 of 20 START test accepted_values_fct_orders_status__PAID__SHIPPED__CANCELLED . [RUN]
+[0m20:37:01  10 of 20 START test assert_ca_journalier_positif ............................... [RUN]
+[0m20:37:01  11 of 20 START test not_null_fct_orders_amount ................................. [RUN]
+[0m20:37:02  6 of 20 OK created sql table model main.dim_customers .......................... [[32mOK[0m in 0.40s]
+[0m20:37:02  12 of 20 START test not_null_fct_orders_customer_id ............................ [RUN]
+[0m20:37:02  9 of 20 PASS accepted_values_fct_orders_status__PAID__SHIPPED__CANCELLED ....... [[32mPASS[0m in 0.09s]
+[0m20:37:02  13 of 20 START test not_null_fct_orders_order_id ............................... [RUN]
+[0m20:37:02  10 of 20 PASS assert_ca_journalier_positif ..................................... [[32mPASS[0m in 0.09s]
+[0m20:37:02  11 of 20 PASS not_null_fct_orders_amount ....................................... [[32mPASS[0m in 0.09s]
+[0m20:37:02  14 of 20 START test not_null_fct_orders_ordered_at ............................. [RUN]
+[0m20:37:02  15 of 20 START test unique_fct_orders_order_id ................................. [RUN]
+[0m20:37:02  12 of 20 PASS not_null_fct_orders_customer_id .................................. [[32mPASS[0m in 0.09s]
+[0m20:37:02  16 of 20 START test accepted_values_dim_customers_segment__STANDARD__PREMIUM__VIP  [RUN]
+[0m20:37:02  13 of 20 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.08s]
+[0m20:37:02  17 of 20 START test relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [RUN]
+[0m20:37:02  14 of 20 PASS not_null_fct_orders_ordered_at ................................... [[32mPASS[0m in 0.10s]
+[0m20:37:02  18 of 20 START test unique_dim_customers_customer_id ........................... [RUN]
+[0m20:37:02  15 of 20 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.16s]
+[0m20:37:02  16 of 20 PASS accepted_values_dim_customers_segment__STANDARD__PREMIUM__VIP .... [[32mPASS[0m in 0.14s]
+[0m20:37:02  17 of 20 PASS relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [[32mPASS[0m in 0.11s]
+[0m20:37:02  18 of 20 PASS unique_dim_customers_customer_id ................................. [[32mPASS[0m in 0.06s]
+[0m20:37:02  19 of 20 START sql table model main.mart_ca_journalier ......................... [RUN]
+[0m20:37:02  19 of 20 OK created sql table model main.mart_ca_journalier .................... [[32mOK[0m in 0.06s]
+[0m20:37:02  20 of 20 START test not_null_mart_ca_journalier_nb_commandes ................... [RUN]
+[0m20:37:02  20 of 20 PASS not_null_mart_ca_journalier_nb_commandes ......................... [[32mPASS[0m in 0.02s]
+[0m20:37:02  
+[0m20:37:02  Finished running 1 incremental model, 1 seed, 3 table models, 13 data tests, 2 view models in 0 hours 0 minutes and 1.23 seconds (1.23s).
+[0m20:37:02  
+[0m20:37:02  [32mCompleted successfully[0m
+[0m20:37:02  
+[0m20:37:02  Done. PASS=20 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=20

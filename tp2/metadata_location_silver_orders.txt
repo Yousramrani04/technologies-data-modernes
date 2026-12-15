@@ -1,0 +1,1 @@
+s3://warehouse/silver/orders/metadata/00001-e4bce06d-8aaf-4494-817b-3e4777e854bc.metadata.json
