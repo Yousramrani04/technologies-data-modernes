@@ -15,7 +15,7 @@ S3_SECRET = (HERE / "s3_secret.sql").read_text()
 @dg.asset(group_name="bronze", retry_policy=dg.RetryPolicy(max_retries=3, delay=10))
 def bronze_orders(context: dg.AssetExecutionContext) -> None:
     """Nouveau lot de commandes brutes déposé dans MinIO (script du TP 1)."""
-    subprocess.run([sys.executable, "ingest.py"], cwd=(HERE / "../../TP1").resolve(), check=True)
+    subprocess.run([sys.executable, "ingest.py"], cwd=(HERE / "../../tp1").resolve(), check=True)
     context.log.info("lot Bronze ingéré")
 
 
